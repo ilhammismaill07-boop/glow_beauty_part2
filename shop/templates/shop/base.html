@@ -1,0 +1,111 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Glow Beauty{% endblock %}</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'shop/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Website header and navigation -->
+    <header>
+
+        <!-- Displays the Glow Beauty logo -->
+        <img src= {% static 'shop/logo.jpg' %}
+             alt="Glow Beauty Logo"
+             class="logo">
+
+        <h1>Glow Beauty</h1>
+
+        <nav>
+
+            <a href="{% url 'home' %}">Home</a>
+
+            <!-- Provides access to the Reddit beauty feed -->
+            <a href="{% url 'reddit_feed' %}">Glam Corner</a>
+
+            {% if user.is_authenticated %}
+
+                <span>Welcome, {{ user.username }}</span>
+
+                <!-- Displays the vendor's stores link -->
+                {% if perms.shop.add_store %}
+
+                    <a href="{% url 'vendor_dashboard' %}">
+                        My Stores
+                    </a>
+
+                {% endif %}
+
+                <!-- Displays the buyer's shopping cart link -->
+                {% if perms.shop.add_purchase %}
+
+                    <a href="{% url 'view_cart' %}">
+                        My Cart
+                    </a>
+
+                {% endif %}
+
+                <!-- Allows users to log out -->
+                <form method="post" action="{% url 'logout' %}"
+                      class="logout-form">
+
+                    {% csrf_token %}
+
+                    <button type="submit">Logout</button>
+
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'register' %}">Register</a>
+
+                <a href="{% url 'login' %}">Login</a>
+
+            {% endif %}
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- Displays success and error messages -->
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <p class="message {{ message.tags }}">
+                    {{ message }}
+                </p>
+
+            {% endfor %}
+
+        {% endif %}
+
+        <!-- Displays content from the other templates -->
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+    <!-- Website footer -->
+    <footer>
+
+        <p>&copy; 2026 Glow Beauty</p>
+
+    </footer>
+
+</body>
+
+</html>

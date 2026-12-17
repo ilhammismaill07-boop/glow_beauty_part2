@@ -1,0 +1,117 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ product.name }} - Glow Beauty{% endblock %}
+
+{% block content %}
+
+    <!-- Displays information about the selected product -->
+
+    <section class="product-details">
+
+        <h2>{{ product.name }}</h2>
+
+        <p>{{ product.description }}</p>
+
+        <p>Store: {{ product.store.name }}</p>
+
+        <p class="price">R{{ product.price }}</p>
+
+        <p>Available stock: {{ product.stock }}</p>
+
+        <a class="button" href="{% url 'home' %}">
+
+            Continue Shopping
+
+        </a>
+
+    </section>
+
+    <!-- Displays customers reviews -->
+
+    <section class="reviews">
+
+        <h2>Customer Reviews</h2>
+
+        {% for review in reviews %}
+
+            <article class="review">
+
+                <h3>{{ review.buyer.username }}</h3>
+
+                {% if review.verified %}
+
+                    <span class="verified">
+
+                        Verified Purchase
+
+                    </span>
+
+                {% else %}
+
+                    <span class="unverified">
+
+                        Unverified Review
+
+                    </span>
+
+                {% endif %}
+
+                <p>Rating: {{ review.rating }}/5</p>
+
+                <p>{{ review.comment }}</p>
+
+                <p class="review-date">
+
+                    {{ review.date_created|date:"d M Y" }}
+
+                </p>
+
+            </article>
+
+        {% empty %}
+
+            <p>No reviews have been submitted yet.</p>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- Allows buyers to submit a review -->
+
+    {% if perms.shop.add_review %}
+
+        <section>
+
+            <h2>Leave a Review</h2>
+
+            <p>Share your experience with this product.</p>
+
+            <form method="post" class="account-form">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit">
+
+                    Submit Review
+
+                </button>
+
+            </form>
+
+        </section>
+
+    {% elif not user.is_authenticated %}
+
+        <p>
+
+            <a href="{% url 'login' %}">Log in</a>
+
+            as a buyer to leave a review.
+
+        </p>
+
+    {% endif %}
+
+{% endblock %}

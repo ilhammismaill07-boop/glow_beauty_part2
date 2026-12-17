@@ -1,0 +1,43 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Login - Glow Beauty{% endblock %}
+
+{% block content %}
+
+    <h2>Login</h2>
+
+    <p>Log in to your Glow Beauty account.</p>
+
+    <!-- Displays the login form -->
+
+    <form method="post" class="account-form">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Login</button>
+
+        <!-- Links to the password recovery page -->
+
+        <p>
+
+            <a href="{% url 'password_reset_request' %}">
+
+                Forgot Password?
+
+            </a>
+
+        </p>
+
+    </form>
+
+    <p>
+
+        Don't have an account?
+
+        <a href="{% url 'register' %}">Register here</a>.
+
+    </p>
+
+{% endblock %}

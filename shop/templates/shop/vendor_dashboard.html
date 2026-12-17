@@ -1,0 +1,109 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Vendor Dashboard - Glow Beauty{% endblock %}
+
+{% block content %}
+
+    <h2>Vendor Dashboard</h2>
+
+    <p>Manage your stores and beauty products below.</p>
+
+    <a class="button" href="{% url 'create_store' %}">
+
+        Create Store
+
+    </a>
+
+    <h2>My Stores</h2>
+
+    <!-- Displays stores belonging to the vendor -->
+
+    {% for store in stores %}
+
+        <section class="store">
+
+            <h3>{{ store.name }}</h3>
+
+            <p>{{ store.description }}</p>
+
+            <a class="button"
+
+               href="{% url 'edit_store' store.id %}">
+
+                Edit Store
+
+            </a>
+
+            <a class="delete-button"
+
+               href="{% url 'delete_store' store.id %}">
+
+                Delete Store
+
+            </a>
+
+            <a class="button"
+
+               href="{% url 'add_product' store.id %}">
+
+                Add Product
+
+            </a>
+
+            <h3>Products</h3>
+
+            <!-- Displays products belonging to the store -->
+
+            <div class="products">
+
+                {% for product in store.product_set.all %}
+
+                    <div class="product">
+
+                        <h3>{{ product.name }}</h3>
+
+                        <p>{{ product.description }}</p>
+
+                        <p class="price">
+
+                            R{{ product.price }}
+
+                        </p>
+
+                        <p>Stock: {{ product.stock }}</p>
+
+                        <a class="button"
+
+                           href="{% url 'edit_product' product.id %}">
+
+                            Edit
+
+                        </a>
+
+                        <a class="delete-button"
+
+                           href="{% url 'delete_product' product.id %}">
+
+                            Delete
+
+                        </a>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>No products have been added yet.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% empty %}
+
+        <p>You have not created any stores yet.</p>
+
+    {% endfor %}
+
+{% endblock %}

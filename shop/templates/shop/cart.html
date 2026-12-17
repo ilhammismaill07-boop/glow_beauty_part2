@@ -1,0 +1,107 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Shopping Cart - Glow Beauty{% endblock %}
+
+{% block content %}
+
+    <h2>My Shopping Cart</h2>
+
+    {% if cart_items %}
+
+        <!-- Displays the items in the buyers cart -->
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Product</th>
+
+                        <th>Store</th>
+
+                        <th>Price</th>
+
+                        <th>Quantity</th>
+
+                        <th>Subtotal</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in cart_items %}
+
+                        <tr>
+
+                            <td>{{ item.product.name }}</td>
+
+                            <td>{{ item.product.store.name }}</td>
+
+                            <td>R{{ item.product.price }}</td>
+
+                            <td>{{ item.quantity }}</td>
+
+                            <td>R{{ item.subtotal }}</td>
+
+                            <td>
+
+                                <form method="post"
+
+                                      action="{% url 'remove_from_cart' item.product.id %}">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+
+                                            class="delete-button">
+
+                                        Remove
+
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <h3 class="cart-total">Total: R{{ total }}</h3>
+
+        <!-- Completes the purchase -->
+
+        <form method="post" action="{% url 'checkout' %}">
+
+            {% csrf_token %}
+
+            <button type="submit">Checkout</button>
+
+        </form>
+
+    {% else %}
+
+        <p>Your shopping cart is empty.</p>
+
+    {% endif %}
+
+    <a class="button" href="{% url 'home' %}">
+
+        Continue Shopping
+
+    </a>
+
+{% endblock %}

@@ -1,0 +1,70 @@
+eCommerce Application Planning
+
+1. System requirements:
+
+Glow Beauty is an online shopping application that allows vendors to sell beauty products and buyers to purchase products from different stores.
+
+All users:
+
+* Register an account as either a vendor or buyer.
+* Log in and log out of their accounts.
+* Reset their password if they have forgotten it.
+
+Vendors:
+
+* Create and view their own stores.
+* Edit and delete their stores.
+* Add, view, edit and remove products from their stores.
+* Manage product prices, descriptions and stock quantities.
+
+Buyers:
+
+* Browse products from different stores.
+* Add products to their shopping cart.
+* View and remove items from their cart.
+* Check out and receive an invoice via email.
+* Leave reviews on products.
+* Have their reviews marked as verified if they have purchased the product. Otherwise, the review will be marked as unverified.
+
+2. User interface layout:
+
+The website will have a simple and consistent layout so that users can navigate between pages easily.
+
+* Home page: Displays available stores and products.
+* Registration page: Allows users to create an account and select their account type.
+* Login page: Allows registered users to access their accounts.
+* Vendor dashboard: Allows vendors to manage their stores and products.
+* Product page: Displays product information, prices, available stock and reviews.
+* Shopping cart page: Displays selected products, quantities and the total cost.
+* Checkout page: Allows buyers to complete their purchases.
+* Password reset page: Allows users to request a password reset link and create a new password.
+
+
+3. Access control and data security:
+
+* Django’s built-in authentication system will be used to register and authenticate users.
+* Users will be logged in as either the Vendors or Buyers group.
+* Permissions will be used to control which actions each group can perform.
+* Vendors will only be allowed to manage their own stores and products.
+* Buyers will not have permission to create, edit or delete stores and products.
+* Login restrictions will prevent unauthenticated users from accessing protected pages.
+* Passwords will be hashed using Django’s built-in password hashing system.
+* Sessions will be used to keep track of shopping cart items.
+* Password reset links will contain secure tokens that expire after a specified period.
+* MariaDB will be used as the relational database to store application data.
+* A seperate database user will be created for the application instead of using the root user.
+* Database migrations will be used to create and update the database tables.
+
+4. Failure handling:
+
+* If a user enters incorrect login details, an error message will be displayed.
+* If a username already exists, the user will be asked to choose another username.
+* Invalid or missing form inputs will be handled through form validation.
+* If a product is unavailable or there is insufficient stock, the buyer will be notified.
+* If a user tries to access a restricted page, access will be denied.
+* If a requested store or product does not exist, an appropriate error page will be displayed.
+* If a password reset token is invalid or expired, the user will need to request a new link.
+* If checkout fails, the cart should not be cleared and incomplete purchase changes should be reversed.
+* If the invoice email fails to send, the purchase will still be completed and the purchase records will remain stored in the
+database. A warning message will inform the buyer that the invoice could not be emailed. The buyer can still view the
+invoice on the website after checkout.

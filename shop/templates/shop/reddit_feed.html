@@ -1,0 +1,55 @@
+{% extends "shop/base.html" %}
+
+{% block content %}
+
+<h1>Glam Corner</h1>
+
+<p>
+
+    Explore makeup tips, beauty trends and discussions
+
+    from the BeautyRecommendation community on Reddit.
+
+</p>
+
+{% if feed_error %}
+
+    <p>
+
+        Reddit posts are currently unavailable.
+
+        Please try again later.
+
+    </p>
+
+{% else %}
+
+    {% for post in posts %}
+
+        <div class="reddit-post">
+
+            <h3>{{ post.title }}</h3>
+
+            <p>Posted by: {{ post.author }}</p>
+
+            <a href="{{ post.url }}"
+
+               target="_blank"
+
+               rel="noopener noreferrer">
+
+                View original post
+
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No posts are currently available.</p>
+
+    {% endfor %}
+
+{% endif %}
+
+{% endblock %}

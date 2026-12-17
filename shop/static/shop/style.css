@@ -1,0 +1,381 @@
+/* Styles the overall webpage */
+body {
+    font-family: Arial, sans-serif;
+    background-color: floralwhite;
+    color: darkslategray;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Styles the header */
+header {
+    background-color: mistyrose;
+    color: darkslategray;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Styles the headings */
+h1 {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+h2 {
+    color: darkslategray;
+    font-size: 28px;
+}
+
+h3 {
+    color: darkslategray;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Styles the navigation links */
+nav a {
+    color: darkslategray;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: hotpink;
+}
+
+/* Styles the main content */
+main {
+    max-width: 1200px;
+    min-height: 65vh;
+    margin: auto;
+    padding: 25px;
+}
+
+/* Arranges the product cards */
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Styles each product card */
+.product {
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    padding: 15px;
+    width: 250px;
+    text-align: center;
+}
+
+/* Styles the product images */
+.product-image {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    padding: 5px;
+    box-sizing: border-box;
+    transition: transform 0.3s;
+}
+
+.product-image:hover {
+    transform: scale(1.1);
+}
+
+/* Styles the product prices */
+.price {
+    color: darkslategray;
+    font-weight: bold;
+}
+
+/* Styles the registration and login forms */
+.account-form {
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    max-width: 500px;
+    padding: 20px;
+}
+
+/* Styles the form labels */
+label {
+    font-weight: bold;
+}
+
+/* Styles the input fields */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid lightgray;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* Styles the buttons */
+button {
+    background-color: rosybrown;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 18px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: darkslategray;
+}
+
+/* Displays the logout button within the navigation */
+.logout-form {
+    display: inline;
+}
+
+/* Styles the notification messages */
+.message {
+    background-color: honeydew;
+    border: 1px solid darkseagreen;
+    padding: 10px;
+}
+
+/* Styles the error messages */
+.errorlist {
+    color: firebrick;
+}
+
+/* Styles the footer */
+footer {
+    background-color: mistyrose;
+    color: darkslategray;
+    text-align: center;
+    padding: 20px;
+}
+
+footer h2 {
+    color: hotpink;
+}
+
+/* Styles the company logo */
+#company-logo {
+    width: 150px;
+    height: auto;
+}
+
+/* Styles the vendor's store sections */
+.store {
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+/* Styles links that act as buttons */
+.button {
+    display: inline-block;
+    background-color: rosybrown;
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    margin: 5px 2px;
+}
+
+.button:hover {
+    background-color: darkslategray;
+}
+
+/* Styles the delete buttons */
+.delete-button {
+    display: inline-block;
+    background-color: firebrick;
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    margin: 5px 2px;
+}
+
+.delete-button:hover {
+    background-color: darkred;
+}
+
+/* Displays warnings before deleting items */
+.warning {
+    color: firebrick;
+    font-weight: bold;
+}
+
+/* Adds spacing to the store headings */
+.store h3 {
+    margin-bottom: 10px;
+}
+
+/* Styles the shopping cart and invoice tables */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin: 20px 0;
+}
+
+th,
+td {
+    border: 1px solid lightgray;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background-color: mistyrose;
+    color: darkslategray;
+}
+
+tr:hover {
+    background-color: floralwhite;
+}
+
+/* Styles the total purchase amount */
+.cart-total {
+    text-align: right;
+    font-size: 22px;
+    color: darkslategray;
+}
+
+/* Styles the product quantity input */
+.product input[type="number"] {
+    width: 70px;
+    margin: 10px;
+}
+
+/* Styles the purchase invoice */
+.invoice {
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+/* Styles error notifications */
+.message.error {
+    background-color: mistyrose;
+    color: firebrick;
+    border: 1px solid firebrick;
+}
+
+/* Styles warning notifications */
+.message.warning {
+    background-color: lightyellow;
+    color: darkorange;
+    border: 1px solid orange;
+}
+
+/* Styles the individual product details */
+.product-details {
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+/* Adds spacing around customer reviews */
+.reviews {
+    margin: 25px 0;
+}
+
+/* Styles individual customer reviews */
+.review {
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.review h3 {
+    margin-top: 0;
+}
+
+/* Identifies reviews from customers who purchased the product */
+.verified {
+    display: inline-block;
+    background-color: honeydew;
+    color: darkgreen;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Identifies reviews from customers who have not purchased */
+.unverified {
+    display: inline-block;
+    background-color: whitesmoke;
+    color: dimgray;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 14px;
+}
+
+/* Styles the date of each review */
+.review-date {
+    color: gray;
+    font-size: 13px;
+}
+
+/* Styles password security guidance */
+.password-help {
+    color: dimgray;
+    font-size: 14px;
+}
+
+/* Styles links within account forms */
+.account-form a {
+    color: darkslategray;
+    font-weight: bold;
+}
+
+.account-form a:hover {
+    color: hotpink;
+}
+
+/* Styles the website logo */
+.logo {
+    width: 120px;
+    height: auto;
+    display: block;
+    margin: 0 auto 5px;
+    border-radius: 10px;
+}
+
+/* Adjusts the spacing in the header */
+header h1 {
+    margin: 10px 0 15px;
+}
+
+/* Styles the Reddit feed posts */
+.reddit-post {
+    background-color: white;
+    border: 1px solid rosybrown;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.reddit-post h3 {
+    color: darkslategray;
+}
+
+.reddit-post a {
+    color: deeppink;
+    font-weight: bold;
+}

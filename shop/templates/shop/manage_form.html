@@ -1,0 +1,27 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ heading }} - Glow Beauty{% endblock %}
+
+{% block content %}
+
+    <h2>{{ heading }}</h2>
+
+    <!-- Form for managing the stores and products -->
+
+    <form method="post" class="account-form">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Save</button>
+
+        <a class="button" href="{% url 'vendor_dashboard' %}">
+
+            Cancel
+
+        </a>
+
+    </form>
+
+{% endblock %}

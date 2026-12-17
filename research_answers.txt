@@ -1,0 +1,95 @@
+PRACTICAL TASK 2:
+
+1. The Python Requests module is a installed library that allows developers to send HTTP Requests. 
+This module allows your Python program to get information from another website.
+You first are recommended to create a virtual environment and since requests is not built into Python, it needs to be
+installed using pip and imported into the program before it can be used. 
+
+The Requests module supports different HTTP methods, such as GET to retrieve a resource, POST to enter data, DELETE to remove a
+resource, PUT to replace a resource and PATCH to make partial changes to an existing resource. 
+
+When making a request, the developer specifies the HTTP method and URL. The server processes the request and returns an HTTP response. The Requests
+module allows the developer to access the response headers, body and status code to determine whether the request was successful.
+
+
+2. JSON(JavaScript Object Notation) and XML(Extensible Markup Language) are both text data formats. JSON stores and exchanges data between different applications. It represents data using key-value pairs and arrays, which are similar to dictionaries
+and lists in Python. Although JSON is based on JavaScript, it can also be used with other programming lanaguages.
+
+Advantages of JSON:
+
+* It is easy to read by both humans and computers. It is also easy to write and understand.
+* It takes up less storage compared to XML.
+* It allows data to be transferred efficiently between applications.
+* It is supported by different programming lanaguages.
+
+Disadvantages of JSON:
+
+* It does not support comments.
+* Incorrect syntax, such as missing commas, can cause errors.
+* It does not have a specific data type for dates and times.
+* It does not have built in schema validation.
+
+XML is a text-based markup language used to store and transport data between different systems.
+XML uses opening and closing tags like HTML. However, XML allows developers to create their own tags to describe the data.
+It is commonly used in configuration files, web services and data exchange between applications.
+
+Advantages of XML:
+
+* It allows developers to create their own tags.
+* It can organise complex data.
+* It can be used across different platforms and programming languages.
+* XML supports schema validation, which allows developrs to check whether the data follows the required structure.
+
+Disadvantages of XML:
+
+* It takes up more storage space compared to JSON.
+* It requires more code because of its opening and closing tags.
+* Its structure can become difficult to read.
+* Larger XML files can take a longer time to process.
+
+3. A RESTful API (Application Porgramming Interface) allows different applications to communicate and exchange data using HTTP requests.
+It follows a set of architectural principles known as REST (Representational State Transfer).
+
+It works by allowing a client to send HTTP requests to a server through URL's known as endpoints. Different HTTP methods
+can be used depending on what the client wants to do, such as retrieving, adding, updating or deleting data. The server then
+processes the request and sends back a response.
+
+RESTful API's are stateless, which means that each request is handled separately and must contain the information
+needed by the server. They are used in websites and mobile applications such as google maps.
+
+Advantages of RESTful API's:
+
+* They are easy to understand due to the use of standard HTTP methods.
+* They can handle an increase in users, as they can be scaled.
+* Applications developed using different programming languages can communicate with each other.
+* Responses can be stored through caching, which reduces the need to request the same information repeatedly.
+
+Disadvantages of RESTful API's:
+
+* Developing a RESTful API can be complex, especially for someone with limited experience.
+* If the API is not designed properly, requests may take longer to process.
+* Regular maintenance is needed to keep the API secure and working correctly.
+* Changes made to the API may affect applications that already depend on it. 
+
+REFRENCES:
+
+https://pypi.org/project/requests/
+https://realpython.com/python-requests/
+https://www.w3schools.com/js/js_json.asp 
+https://stackoverflow.blog/2022/06/02/a-beginners-guide-to-json-the-data-format-for-the-internet/ 
+https://www.w3schools.com/xml/xml_whatis.asp https://www.dremio.com/wiki/xml-data-format/ 
+https://www.turing.com/kb/what-is-json
+https://www.ibm.com/think/topics/rest-apis  
+https://www.google.com/search?q=RESTful+Api&rlz=1C1VDKB_enZA1141ZA1141&oq=RESTful+Api&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQABiABDIHCAIQABiABDIHCAMQABiABDIHCAQQABiABDIKCAUQABiABBi0BzIKCAYQABiABBi0BzIKCAcQABiABBi0BzIKCAgQABiABBi0BzIHCAkQABiABNIBCTc3OTRqMGoxNagCCLACAfEFw6RJBzvexgY&sourceid=chrome&source=chrome.rb&ie=UTF-8#sv=CAUSGQoIY2UxNDU2ZDASCy1tTjNWeUp1Q2pNGAAglKWjMFICCAE 
+https://thepower.education/en/blog/rest-api-what-it-is 
+https://medium.com/@mkuffo/key-advantages-and-disadvantages-of-building-restful-apis-469ae795ed9b
+
+Hyperiondev notes 
+
+
+
+
+
+
+
+

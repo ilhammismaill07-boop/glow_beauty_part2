@@ -1,0 +1,77 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Purchase Invoice - Glow Beauty{% endblock %}
+
+{% block content %}
+
+    <section class="invoice">
+
+        <h2>Thank You for Your Purchase!</h2>
+
+        <p>Your order has been completed successfully.</p>
+
+        <h3>Glow Beauty - Purchase Invoice</h3>
+
+        <p>Customer: {{ user.username }}</p>
+
+        <p>Email: {{ user.email }}</p>
+
+        <!-- Displays the completed purchase details -->
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Product</th>
+
+                        <th>Quantity</th>
+
+                        <th>Price</th>
+
+                        <th>Subtotal</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in invoice_items %}
+
+                        <tr>
+
+                            <td>{{ item.name }}</td>
+
+                            <td>{{ item.quantity }}</td>
+
+                            <td>R{{ item.price }}</td>
+
+                            <td>R{{ item.subtotal }}</td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <h3 class="cart-total">Total Paid: R{{ total }}</h3>
+
+        <p>Thank you for shopping at Glow Beauty.</p>
+
+        <a class="button" href="{% url 'home' %}">
+
+            Continue Shopping
+
+        </a>
+
+    </section>
+
+{% endblock %}

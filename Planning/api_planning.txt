@@ -1,0 +1,71 @@
+GLOW BEAUTY - API PLANNING
+
+1. Model serialisation
+
+The Django REST framework will be used to serialise data from the existing models. 
+A separate serializers.py file will contain the following serializers:
+
+StoreSerializer:
+
+* ID
+* Vendor
+* Name
+* Description
+
+ProductSerializer:
+
+* ID
+* Store
+* Name
+* Description
+* Price
+* Stock
+
+ReviewSerializer:
+
+* ID
+* Buyer
+* Product
+* Rating
+* Comment
+* Verified status
+* Date created
+
+The resources will be represented in both JSON and XML formats. JSON will be the default.
+
+
+2. API endpoints
+
+GET /api/vendors/{vendor_id}/stores/
+
+* Allows buyers and vendors to retrieve stores belonging to a specific vendor.
+
+GET /api/stores/{store_id}/products/
+
+* Allows buyers and vendors to retrieve products from a specific store.
+
+POST /api/stores/
+
+* Allows vendors to create new stores.
+
+POST /api/stores/{store_id}/products/
+
+* Allows vendors to add products to their own stores.
+
+GET /api/products/{product_id}/reviews/
+
+* Allows vendors to retrieve reviews for their own products.
+
+Security and Error Handling:
+
+- Basic Authentication is used to authenticate API users.
+- User permissions determine which API operations are allowed.
+- Vendors can only add products to their own stores.
+- Vendors can retrieve reviews for their own products.
+- Buyers and vendors can retrieve stores and products.
+- Invalid data is rejected using serializer validation.
+- Appropriate HTTP status codes are returned for successful
+  and unsuccessful requests.
+- JSON and XML response formats are supported.
+- HTTPS should be used if the application is deployed online.
+

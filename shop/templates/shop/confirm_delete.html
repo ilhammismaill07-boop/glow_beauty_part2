@@ -1,0 +1,33 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ heading }} - Glow Beauty{% endblock %}
+
+{% block content %}
+
+    <h2>{{ heading }}</h2>
+
+    <p>Are you sure you want to delete {{ item.name }}?</p>
+
+    <p class="warning">{{ warning }}</p>
+
+    <!-- Confirms the deletion -->
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <button type="submit" class="delete-button">
+
+            Confirm Delete
+
+        </button>
+
+        <a class="button" href="{% url 'vendor_dashboard' %}">
+
+            Cancel
+
+        </a>
+
+    </form>
+
+{% endblock %}
